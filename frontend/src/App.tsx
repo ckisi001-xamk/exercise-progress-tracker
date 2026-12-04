@@ -9,13 +9,16 @@ import { CalendarPage } from './pages/CalendarPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { GoalsPage } from './pages/GoalsPage';
+import { InsightsPage } from './pages/InsightsPage';
 
 export const App: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const [view, setView] = useState<'login' | 'register'>('login');
   const [isCreating, setIsCreating] = useState(false);
   const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'progress' | 'sessions' | 'plans' | 'calendar' | 'goals'>('dashboard');
+  const [activeTab, setActiveTab] = useState<
+    'dashboard' | 'progress' | 'sessions' | 'plans' | 'calendar' | 'goals' | 'insights'
+  >('dashboard');
 
   return (
     <div style={{ maxWidth: 960, margin: '0 auto', padding: '1.5rem', fontFamily: 'sans-serif' }}>
@@ -75,7 +78,8 @@ export const App: React.FC = () => {
               <nav
                 style={{
                   display: 'flex',
-                  gap: '1rem',
+                  gap: '0.5rem',
+                  flexWrap: 'wrap',
                   marginBottom: '1.5rem',
                   borderBottom: '2px solid #eee',
                   paddingBottom: '0.5rem',
@@ -87,11 +91,11 @@ export const App: React.FC = () => {
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'dashboard' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'dashboard' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'dashboard' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Kojelauta (Dashboard)
@@ -103,11 +107,11 @@ export const App: React.FC = () => {
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'progress' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'progress' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'progress' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Edistyminen (Progress)
@@ -119,59 +123,78 @@ export const App: React.FC = () => {
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'sessions' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'sessions' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'sessions' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Harjoitussessiot
                 </button>
+
                 <button
                   onClick={() => setActiveTab('plans')}
                   style={{
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'plans' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'plans' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'plans' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Suunnitelmat (Plans)
                 </button>
+
                 <button
                   onClick={() => setActiveTab('calendar')}
                   style={{
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'calendar' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'calendar' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'calendar' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Kalenteri (Calendar)
                 </button>
+
                 <button
                   onClick={() => setActiveTab('goals')}
                   style={{
                     background: 'none',
                     border: 'none',
                     borderBottom: activeTab === 'goals' ? '3px solid #0d6efd' : '3px solid transparent',
-                    padding: '0.5rem 1rem',
+                    padding: '0.5rem 0.9rem',
                     fontWeight: activeTab === 'goals' ? 'bold' : 'normal',
                     cursor: 'pointer',
                     color: activeTab === 'goals' ? '#0d6efd' : '#333',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}
                 >
                   Tavoitteet (Goals)
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('insights')}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    borderBottom: activeTab === 'insights' ? '3px solid #0d6efd' : '3px solid transparent',
+                    padding: '0.5rem 0.9rem',
+                    fontWeight: activeTab === 'insights' ? 'bold' : 'normal',
+                    cursor: 'pointer',
+                    color: activeTab === 'insights' ? '#0d6efd' : '#333',
+                    fontSize: '0.95rem',
+                  }}
+                >
+                  AI-valmentaja (Insights)
                 </button>
               </nav>
             )}
@@ -201,6 +224,7 @@ export const App: React.FC = () => {
               <DashboardPage
                 onSelectSession={(id) => setEditingSessionId(id)}
                 onCreateSession={() => setIsCreating(true)}
+                onOpenInsights={() => setActiveTab('insights')}
               />
             ) : activeTab === 'progress' ? (
               <ProgressPage />
@@ -210,6 +234,8 @@ export const App: React.FC = () => {
               <CalendarPage onSelectSession={(id) => setEditingSessionId(id)} />
             ) : activeTab === 'goals' ? (
               <GoalsPage />
+            ) : activeTab === 'insights' ? (
+              <InsightsPage />
             ) : (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
