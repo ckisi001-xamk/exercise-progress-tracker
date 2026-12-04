@@ -6,9 +6,14 @@ import { StatWidgets } from '../components/StatWidgets';
 interface DashboardPageProps {
   onSelectSession: (id: string) => void;
   onCreateSession: () => void;
+  onOpenInsights: () => void;
 }
 
-export const DashboardPage: React.FC<DashboardPageProps> = ({ onSelectSession, onCreateSession }) => {
+export const DashboardPage: React.FC<DashboardPageProps> = ({
+  onSelectSession,
+  onCreateSession,
+  onOpenInsights,
+}) => {
   const { data: sessions, isLoading, error } = useQuery<WorkoutSession[]>({
     queryKey: ['sessions'],
     queryFn: () => fetchSessions(),
@@ -26,27 +31,43 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onSelectSession, o
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
           <h2 style={{ margin: 0 }}>Kojelauta (Dashboard)</h2>
           <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.9rem' }}>
             Yhteenveto ja viimeisimmät harjoituskirjaukset
           </p>
         </div>
-        <button
-          onClick={onCreateSession}
-          style={{
-            padding: '8px 16px',
-            backgroundColor: '#1a73e8',
-            color: 'white',
-            border: 'none',
-            borderRadius: 4,
-            cursor: 'pointer',
-            fontWeight: 500,
-          }}
-        >
-          + Luo uusi sessio
-        </button>
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button
+            onClick={onOpenInsights}
+            style={{
+              padding: '8px 14px',
+              backgroundColor: '#f0f9ff',
+              color: '#0369a1',
+              border: '1px solid #bae6fd',
+              borderRadius: 4,
+              cursor: 'pointer',
+              fontWeight: 600,
+            }}
+          >
+            AI-valmentaja (Insights) →
+          </button>
+          <button
+            onClick={onCreateSession}
+            style={{
+              padding: '8px 16px',
+              backgroundColor: '#1a73e8',
+              color: 'white',
+              border: 'none',
+              borderRadius: 4,
+              cursor: 'pointer',
+              fontWeight: 500,
+            }}
+          >
+            + Luo uusi sessio
+          </button>
+        </div>
       </div>
       
       <StatWidgets />
