@@ -42,9 +42,9 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-02 — AIProvider protocol (Must)
 
-- **Status:**
-- **PR / commit:**
-- **Used AI?** Yes / No
+- **Status:** Done
+- **PR / commit:** d46b7d5
+- **Used AI?** Yes
 
 ### S5-03 — Ollama provider (Must)
 
