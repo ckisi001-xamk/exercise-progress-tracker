@@ -11,3 +11,4 @@ greenlet
 bcrypt
 pyjwt
 email-validator
+httpx
