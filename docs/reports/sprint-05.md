@@ -133,16 +133,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 Fill this block only if you did the cache stretch (otherwise skip).
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** 29bc9b5
 - **Demonstration:**
   1. **Do this:** Show reuse of a cached insight vs a forced refresh (UI toggle, second identical request, or documented behavior).
   2. **Capture:** Screenshot proving cache hit vs refresh.
   3. **Must show:** Cache behavior distinguishable from a cold generate.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-11-cache.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Lisätty käyttäjäkohtainen TTL-välimuisti (5 min) ja pyyntörajoitin (max 5/min) POST /ai/insights -päätepisteelle. Toistuva pyyntö samoilla parametreilla palautuu välittömästi välimuistista (x-ai-cache: HIT) ilman ylimääräistä mallikutsua.
+- **Used AI?** Yes
 
 ### S5-12 — Insights page (Must)
 
