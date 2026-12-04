@@ -92,42 +92,42 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-08 — AI insights endpoint (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** af2b5ae
 - **Demonstration:**
   1. **Do this:** With Ollama up and session history for the logged-in user, call `POST /ai/insights` in `/docs`.
   2. **Capture:** Screenshot of a successful response in `/docs`.
   3. **Must show:** Authenticated success path for `/ai/insights` with Ollama available.
   4. **Must not show:** Full JWT; crop Authorize. Prefer not to paste huge raw prompts.
   5. **Save as:** `docs/reports/images/sprint-05/s5-08-insights-api.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Autentikoitu POST /ai/insights -päätepiste toteutettu ja todennettu Swagger UI:ssa (/docs). Päätepiste rakentaa kirjautuneen käyttäjän oman treenikontekstin ja palauttaa 200 OK -vastauksen ilman 500-virheitä.
+- **Used AI?** Yes
 
 ### S5-09 — Structured response parsing (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** fefcda7
 - **Demonstration:**
   1. **Do this:** From `/ai/insights` (or the Insights UI), show a parsed payload that includes `summary`, `strengths`, `recommendations`, and `caveats`.
   2. **Capture:** Screenshot of the JSON or UI sections naming all four fields.
   3. **Must show:** All four structured fields present (not a single undifferentiated blob of prose only).
   4. **Must not show:** Tokens or another user’s insights.
   5. **Save as:** `docs/reports/images/sprint-05/s5-09-structured.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Mallin raakavastaus normalisoidaan InsightResponse-skeeman mukaisiin neljään kenttään (summary, strengths, recommendations, caveats). Päätepiste palauttaa kelvollisen ja tasarakenteisen JSON-objektin suoraan käyttöliittymää varten.
+- **Used AI?** Yes
 
 ### S5-10 — Timeouts and soft failure (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** fefcda7
 - **Demonstration:**
   1. **Do this:** Stop Ollama (or force a timeout). Call Insights (`/docs` or UI) and confirm a clear error. Then open Sessions and/or Progress and confirm they still load.
   2. **Capture:** Screenshot of the Insights error **and** Sessions or Progress still working.
   3. **Must show:** Soft failure on Insights; rest of the app remains usable.
   4. **Must not show:** Tokens or raw stack traces with secrets.
   5. **Save as:** `docs/reports/images/sprint-05/s5-10-soft-fail.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Kun paikallinen Ollama-palvelu suljetaan, POST /ai/insights palauttaa hallitusti HTTP-tilakoodin 503 Service Unavailable selkeällä ohjeistavalla virheviestillä kaatamatta muuta sovellusta.
+- **Used AI?** Yes
 
 ### S5-11 — Optional AiInsight cache (Stretch)
 
