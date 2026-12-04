@@ -50,5 +50,16 @@ services:
     depends_on:
       - api
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: tracker-ollama
+    profiles: ["ollama"]
+    restart: unless-stopped
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
 volumes:
   postgres_data:
+  ollama_data:
