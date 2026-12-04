@@ -86,9 +86,9 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-07 — Context builder (Must)
 
-- **Status:**
-- **PR / commit:**
-- **Used AI?** Yes / No
+- **Status:** Done
+- **PR / commit:** 6553bd8
+- **Used AI?** Yes
 
 ### S5-08 — AI insights endpoint (Must)
 
