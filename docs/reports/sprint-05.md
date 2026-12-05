@@ -198,7 +198,7 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-16 — Dashboard CTA to Insights (Should)
 
-- **Status:**
+- **Status:** Done
 - **PR / commit:** e9750f5
 - **Demonstration:** (only if you did this ticket)
   1. **Do this:** Open Dashboard and use the link/CTA to Insights; confirm navigation works.
@@ -215,7 +215,7 @@ For each stretch below that you completed: Status, PR / commit, Used AI? Add Dem
 
 #### S5-S1 — SSE streaming (if done)
 
-- **Status:**
+- **Status:** Skipped
 - **PR / commit:**
 - **Demonstration:**
   1. **Do this:** Show streaming Insights UI updating as tokens arrive (or equivalent SSE demo).
@@ -228,7 +228,7 @@ For each stretch below that you completed: Status, PR / commit, Used AI? Add Dem
 
 #### S5-S2 — Model picker (if done)
 
-- **Status:**
+- **Status:** Skipped
 - **PR / commit:**
 - **Demonstration:**
   1. **Do this:** Open the model picker; select a model; generate an insight.
@@ -243,29 +243,32 @@ For each stretch below that you completed: Status, PR / commit, Used AI? Add Dem
 
 Sprint 5 is **three weeks**.
 
-- **Week 1** (Ollama install, provider protocol, factory):
-- **Week 2** (context, `/ai/insights`, structured parse, soft failure):
-- **Week 3** (Insights UI + setup docs):
-- Who did what:
-- One blocker and how you unblocked it:
+- **Week 1** (Ollama install, provider protocol, factory): Asennettiin Ollama paikallisesti (`llama3.2:3b`), määriteltiin vendor-agnostinen `AIProvider`-protokolla, toteutettiin `OllamaProvider` (`httpx` + `/api/chat`), `CloudProvider`-tynkä, ympäristöpohjainen provider-factory sekä valinnainen Docker Compose `ollama`-profiili.
+- **Week 2** (context, `/ai/insights`, structured parse, soft failure): Toteutettiin käyttäjäkohtainen kontekstinrakentaja (`sessions`, `goals`, `stats`) yksikkötesteineen, autentikoitu `POST /ai/insights` -päätepiste, nelikenttäinen JSON-normalisointi, `503 Service Unavailable` -virheenkäsittely sekä käyttäjäkohtainen TTL-välimuisti ja pyyntörajoitin.
+- **Week 3** (Insights UI + setup docs): Toteutettiin suojattu `AI-valmentaja (Insights)` -näkymä, neliosainen tulosesitys (`InsightResult`), lataus- ja virhetilojen UX, Kojelaudan CTA-painike sekä käyttöohje `docs/ollama.md` linkitettynä `README.md`-tiedostosta.
+- Who did what: Yksilötyö; toteutin koko arkkitehtuurin, testauksen ja dokumentaation vaiheittain tikettijärjestyksessä.
+- One blocker and how you unblocked it: Docker-kontin sisältä `localhost:11434` ei osoittanut Windows-hostin Ollamaan, ja pitkät mallivastaukset ylittivät lyhyen aikakatkaisun; ratkaistiin ohjaamalla `OLLAMA_BASE_URL` osoitteeseen `http://host.docker.internal:11434` ja nostamalla `OLLAMA_TIMEOUT_SECONDS` arvoon `90.0`.
 
 ## Decisions
 
 Two to four technical choices with why (for example timeout value, how you pack context, stub vs fake coaching).
 
-1.
-2.
+1.**Vendor-agnostinen `AIProvider`-protokolla + rehellinen `CloudProvider`-tynkä:** Reitittimet riippuvat vain `AIProvider`-rajapinnasta ja `get_ai_provider()`-tehtaasta. `CloudProvider` nostaa selkeän `AIProviderNotConfiguredError`-virheen sen sijaan, että se tuottaisi keksittyä valmennustekstiä.
+2.**Käyttäjäkohtainen ja kokorajoitettu konteksti (`actual_value` ensisijaisena):** Kontekstinrakentaja hakee datan aina kirjautuneen käyttäjän omalla `user_id`:llä, suosii toteutuneita (`actual_value`) mittauksia suunniteltujen (`planned_value`) sijaan, rajaa sessioiden määrän (max 20) sekä muistiinpanojen pituuden ja jättää aikatauluttamattomat luonnokset viikkoanalyysin ulkopuolelle.
+3. **Pehmeä virheenkäsittely (`503`) ja TTL-välimuisti:** Yhteysvirheet ja aikakatkaisut muunnetaan `503 Service Unavailable` -tilakoodiksi, jolloin muut reitit (`/sessions`, `/stats`, `/health`) toimivat keskeytyksettä. Lisäksi käyttäjäkohtainen 5 minuutin TTL-välimuisti (`X-AI-Cache: HIT/MISS`) estää turhat raskaat mallikutsut toistuvilla parametreilla.
 
 ## What we learned
 
 Note what you actually used. Tools this sprint: Ollama, `AIProvider` protocol, httpx (or equivalent), Compose profiles (optional), structured JSON insights.
 
-- What clicked:
-- One thing you would do differently:
+- What clicked: Selkeä kerrosarkkitehtuuri (`api/ai.py` -> `services/ai/` -> `context.py` + `AIProvider`) piti HTTP-reitittimen ohuena ja mahdollisti kontekstinrakentajan yksikkötestaamisen puhtaana funktiona ilman tietokantaa.
+- One thing you would do differently: Kirjaisin testikäyttäjälle heti sprintin alussa muutaman monipuolisen toteutuneen harjoitussession, jotta mallin tuottamat vahvuudet ja trendianalyysit näkyivät heti ensimmäisistä API-testeistä lähtien.
 
 ## Carry-over
 
 Deferred Must/Should, stretch leftovers. Next is optional [Sprint 6 tickets](../tickets/sprint-06-tickets.md) (tests, security, deployment) or course handoff—say which you plan.
+
+Kaikki Sprintin 5 Must- ja Should-tiketit sekä S5-11 on toteutettu ja todennettu; vapaaehtoiset lisätiketit (`S5-S1` SSE streaming ja `S5-S2` Model picker) jätettiin pois. Seuraavaksi vuorossa on valinnainen Sprint 6 (laajempi automaattitestaus, tietoturvakatselmus ja julkaisudokumentaatio) tai kurssin loppupalautus.
 
 ## AI usage (sprint-level reflection)
 
@@ -275,12 +278,12 @@ Here, cover your **overall** AI use during this sprint (Cursor, ChatGPT, Copilot
 
 If you marked **No** on every ticket, write a short note that you did not use AI coding assistants this sprint (you may still answer verification / independence questions briefly).
 
-- **Where AI helped most this sprint** (themes, ticket IDs, or areas—not a ticket-by-ticket dump):
-- **What I typically accepted from AI suggestions:**
-- **What I typically rejected or reworked, and why:**
-- **How I verified AI-assisted work** (tests, `/docs`, manual demos, reviews):
-- **What I can now explain or do independently** that I relied on AI for earlier:
-- **Anything I would do differently with AI next sprint:**
+- **Where AI helped most this sprint** (themes, ticket IDs, or areas—not a ticket-by-ticket dump): AI-avustajaa hyödynnettiin erityisesti `AIProvider`-protokollan ja `OllamaProvider`-luokan rakentamisessa (`S5-02`–`S5-05`), käyttäjäkohtaisen kontekstinrakentajan ja yksikkötestin suunnittelussa (`S5-07`), JSON-vastauksen normalisoinnissa (`S5-09`) sekä React-komponenttien (`InsightsPage`, `InsightResult`) ja dokumentaation (`docs/ollama.md`) laatimisessa (`S5-12`–`S5-16`).
+- **What I typically accepted from AI suggestions:** Kerrosarkkitehtuurin tiedostorakenne, Pydantic-skeemojen validointisäännöt, `httpx`-aikakatkaisujen poikkeuskäsittely ja neliosaisen käyttöliittymäkomponentin rakenne.
+- **What I typically rejected or reworked, and why:** Säädin ympäristömuuttujat ja Docker-verkkosoitteet (`host.docker.internal:11434` vs. `--profile ollama` -profiilin porttimappaus `11435:11434`) sekä `localStorage`-token-avaimen (`access_token`) vastaamaan oman projektini aiempien sprinttien toteutusta.
+- **How I verified AI-assisted work** (tests, `/docs`, manual demos, reviews): Ajoin kontissa kontekstinrakentajan yksikkötestin, testasin kaikki päätepisteet ja virhetilanteet Swagger UI:ssa (`/docs`) sekä kävin läpi koko polun selaimessa (`localhost:5173`) sekä Ollama käynnissä että sammutettuna.
+- **What I can now explain or do independently** that I relied on AI for earlier: Osaan nyt rakentaa FastAPI-sovellukseen vendor-agnostisen AI-palvelukerroksen, pakata käyttäjäkohtaisen kontekstin hallitusti paikalliselle kielimallille ja toteuttaa pehmeän virheenkäsittelyn (`503` + UI fallback) ilman, että AI-palvelun häiriö kaataa muuta sovellusta.
+- **Anything I would do differently with AI next sprint:** Pyytäisin heti alkuun erillisen pienen seed-skriptin testidatalle, jotta demo- ja kuvankaappausvaiheessa on valmiiksi rikas harjoitushistoria.
 
 Do not paste secrets, full JWTs, or `.env` values.
 
