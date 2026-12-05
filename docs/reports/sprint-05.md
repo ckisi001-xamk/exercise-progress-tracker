@@ -146,68 +146,68 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-12 — Insights page (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** 305e1d2
 - **Demonstration:**
   1. **Do this:** While logged out, confirm Insights is gated. Log in and open the Insights page.
   2. **Capture:** Screenshot of the auth-gated Insights page for the logged-in user.
   3. **Must show:** Insights route available only when authenticated.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-12-insights-page.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Uloskirjautuneena käyttäjä ohjataan kirjautumisnäkymään eikä AI-valmentaja ole saavutettavissa. Sisäänkirjautumisen jälkeen suojattu AI-valmentaja (Insights) -näkymä avautuu ja mahdollistaa tarkastelujakson sekä painopisteen valinnan.
+- **Used AI?** Yes
 
 ### S5-13 — Render structured insight (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** 796d06d
 - **Demonstration:**
   1. **Do this:** Generate an insight on the Insights page so all four fields render.
   2. **Capture:** Screenshot of the page with `summary`, `strengths`, `recommendations`, and `caveats` visible.
   3. **Must show:** All four fields on the page (labels or clear sections).
   4. **Must not show:** Tokens; crop unrelated PII if needed.
   5. **Save as:** `docs/reports/images/sprint-05/s5-13-insights.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** AI-analyysin tulos renderöidään neljänä erillisenä, selkeästi otsikoituna osiona (`Yhteenveto`, `Vahvuudet`, `Suositukset` ja `Huomioitavaa ja rajoitteet`), ja listamuotoiset kentät näytetään luettelomerkeillä.
+- **Used AI?** Yes
 
 ### S5-14 — Loading and error UX (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** 305e1d2
 - **Demonstration:**
   1. **Do this:** Trigger a request and capture the loading state. Then capture the downtime/timeout error state on the Insights page (Ollama stopped).
   2. **Capture:** Two screenshots (loading + error).
   3. **Must show:** Distinct loading UX and a friendly error on the page (not a blank crash).
   4. **Must not show:** Tokens or raw exception dumps with secrets.
   5. **Save as:** `docs/reports/images/sprint-05/s5-14-loading-error.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Pyynnön aikana käyttöliittymä lukitsee lomakkeen ja näyttää latausindikaattorin. Kun paikallinen Ollama-palvelu on pois päältä, käyttäjälle näytetään selkeä, toimintaohjeinen virheilmoitus ja lähetyspainike vapautuu uutta yritystä varten ilman käyttöliittymän kaatumista.
+- **Used AI?** Yes
 
 ### S5-15 — Ollama setup docs (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** fb0e2fe
 - **Demonstration:**
   1. **Do this:** Open the classmate-facing docs for installing Ollama, pulling a model, and setting URLs/env (`AI_PROVIDER`, Ollama base URL).
   2. **Capture:** Screenshot of that documentation section.
   3. **Must show:** Steps a classmate can follow without reading your source (`ollama pull`, ports/URLs).
   4. **Must not show:** Paid API keys (none should be required).
   5. **Save as:** `docs/reports/images/sprint-05/s5-15-ollama-docs.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Laadittu käyttäjä- ja opiskelijaystävällinen asennus- ja käyttöohje (docs/ollama.md), joka on linkitetty projektin pää-README.md-tiedostosta ja kattaa mallin latauksen (ollama pull llama3.2:3b), ympäristömuuttujat sekä onnistumis- ja virhetilanteiden demonstroinnin.
+- **Used AI?** Yes
 
 ### S5-16 — Dashboard CTA to Insights (Should)
 
 - **Status:**
-- **PR / commit:**
+- **PR / commit:** e9750f5
 - **Demonstration:** (only if you did this ticket)
   1. **Do this:** Open Dashboard and use the link/CTA to Insights; confirm navigation works.
   2. **Capture:** Screenshot of the CTA and the Insights page after click.
   3. **Must show:** Dashboard entry point to Insights.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-16-cta.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Kojelaudalle (Dashboard) lisätty suora toimintakehote (AI-valmentaja (Insights) →), joka ohjaa kirjautuneen käyttäjän AI-valmentaja-näkymään tekemättä automaattista mallikutsua sivun latautuessa.
+- **Used AI?** Yes
 
 ### Stretch (only if you did them)
 
