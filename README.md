@@ -35,3 +35,7 @@ Monorepo full stack -verkkosovellukselle (FastAPI, React + TypeScript, PostgreSQ
 Dokumentaatio: [docs/sprints/README.md](docs/sprints/README.md)
 
 - Analytics & Stats API Contract: [docs/stats.md] (docs/stats.md) for `/stats/*` endpoints, `session_at` period/streak rules, and `pytest` commands.
+
+## Local AI Insights (Ollama)
+
+Personalized coaching insights (`POST /ai/insights` and the **AI-valmentaja** view) run against a local Ollama runtime (`llama3.2:3b`). See [docs/ollama.md](docs/ollama.md) for installation, model pull, environment variables, and demo instructions.
