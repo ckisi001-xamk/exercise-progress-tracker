@@ -13,3 +13,7 @@ build/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Robot Framework E2E tests
+tests/robot/.venv/
+tests/robot/results/
